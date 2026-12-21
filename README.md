@@ -30,7 +30,7 @@ npm run build   # production build (must pass before commit)
 - `src/components/`: presentational components (`Header`, `SearchBox`, `ProductList`, `ProductCard`, `QuantityStepper`, `Cart`, `CartItem`, `ConfirmDialog`, `ToastContainer`, `Toast`).
 - `src/styles/index.css`: design tokens in three layers (primitive → semantic → component). Light is the default; `[data-theme="dark"]` is defined but there is no toggle yet. Reduced motion is respected.
 
-## Deviations from the design (AFO-276), on purpose
+## Deviations from the design, on purpose
 - **No separate cart page or tablet drawer.** The repo has no routing. On desktop the cart is a sticky side panel; on mobile it sits below the products.
 - **No loading state in checkout.** Checkout is a simulation and runs synchronously. Add a loading and error state when there is a real request.
 - **Toasts:** when there are more than 3, the oldest one is dropped. The design says "condensed". Not implemented.
