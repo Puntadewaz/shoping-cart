@@ -1,25 +1,28 @@
 import { createContext, useContext, useMemo, useReducer } from 'react';
+import { validateQuantity } from '../quantity';
 
 const CartContext = createContext(null);
 
-// Quantities are always parsed and clamped here, so the UI can pass raw input values.
-const toQty = (value) => {
-  const n = Math.floor(Number(value));
-  return Number.isFinite(n) && n > 0 ? n : 1;
-};
-
+// The reducer is the last line of defence: every quantity is validated against
+// the product's step and stock, whatever the UI sent.
 function cartReducer(items, action) {
   switch (action.type) {
     case 'add': {
-      const qty = toQty(action.quantity ?? 1);
-      const existing = items.find((i) => i.id === action.product.id);
-      if (existing) {
-        return items.map((i) => (i.id === existing.id ? { ...i, quantity: i.quantity + qty } : i));
+      const current = items.find((i) => i.id === action.product.id)?.quantity ?? 0;
+      const { quantity } = validateQuantity(current + Number(action.quantity ?? 1), action.product);
+      if (!quantity || quantity === current) return items;
+      if (current > 0) {
+        return items.map((i) => (i.id === action.product.id ? { ...i, quantity } : i));
       }
-      return [...items, { ...action.product, quantity: qty }];
+      return [...items, { ...action.product, quantity }];
     }
-    case 'setQuantity':
-      return items.map((i) => (i.id === action.id ? { ...i, quantity: toQty(action.quantity) } : i));
+    case 'setQuantity': {
+      const target = items.find((i) => i.id === action.id);
+      if (!target) return items;
+      const { quantity } = validateQuantity(action.quantity, target);
+      if (!quantity) return items;
+      return items.map((i) => (i.id === action.id ? { ...i, quantity } : i));
+    }
     case 'remove':
       return items.filter((i) => i.id !== action.id);
     case 'clear':

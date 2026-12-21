@@ -1,23 +1,22 @@
 import { formatPrice } from '../utils';
+import { QuantityStepper } from './QuantityStepper';
 
 export function CartItem({ item, onQuantityChange, onRemove }) {
   return (
     <li className="cart-item">
-      <div className="cart-item-info">
-        <span className="cart-item-name">{item.name}</span>
-        <span className="cart-item-price">{formatPrice(item.price * item.quantity)}</span>
-      </div>
-      <div className="cart-item-controls">
-        <button aria-label="Decrease" disabled={item.quantity <= 1} onClick={() => onQuantityChange(item.quantity - 1)}>−</button>
-        <input
-          type="number"
-          min="1"
-          aria-label={`Quantity of ${item.name}`}
-          value={item.quantity}
-          onChange={(e) => onQuantityChange(e.target.value)}
-        />
-        <button aria-label="Increase" onClick={() => onQuantityChange(item.quantity + 1)}>+</button>
-        <button className="danger" onClick={onRemove}>Remove</button>
+      <img src={item.image} alt="" className="cart-thumb" loading="lazy" />
+      <div className="cart-item-body">
+        <div className="cart-item-info">
+          <span className="cart-item-name">{item.name}</span>
+          <span className="cart-item-subtotal tabular">{formatPrice(item.price * item.quantity)}</span>
+        </div>
+        <span className="cart-item-unit">{formatPrice(item.price)} / satuan</span>
+        <div className="cart-item-controls">
+          <QuantityStepper product={item} label={`Jumlah ${item.name}`} value={item.quantity} onChange={onQuantityChange} />
+          <button type="button" className="remove-button" onClick={onRemove}>
+            Hapus
+          </button>
+        </div>
       </div>
     </li>
   );

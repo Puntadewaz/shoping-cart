@@ -1,8 +1,10 @@
-export function ToastContainer({ toasts }) {
+import { Toast } from './Toast';
+
+export function ToastContainer({ toasts, onDismiss }) {
   return (
-    <div className="toast-container" aria-live="polite">
+    <div className="toast-container" role="status" aria-live="polite">
       {toasts.map((t) => (
-        <div key={t.id} className="toast">{t.message}</div>
+        <Toast key={t.id} toast={t} onDismiss={onDismiss} />
       ))}
     </div>
   );
