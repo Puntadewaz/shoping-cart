@@ -26,6 +26,7 @@ export function validateQuantity(raw, { step, stock } = {}) {
   }
   const num = Number(raw);
   if (!Number.isFinite(num)) return { quantity: null, message: 'Masukkan angka.' };
+  if (num <= 0) return { quantity: null, message: 'Minimal 1.' };
 
   let quantity = Math.max(s, Math.round(num / s) * s);
   let message = quantity !== num ? `Dibulatkan ke kelipatan ${s}.` : null;
