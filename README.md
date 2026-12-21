@@ -23,3 +23,8 @@ npm run dev
 
 ## Note
 The original `index.html` from the brief was not included with the assignment and the repository was empty, so the app was rebuilt from the task description.
+
+## Penggunaan AI
+- Kode awal (baseline React + Vite) dibuat dengan bantuan AI assistant (Claude) dari deskripsi tugas.
+- Pengguna tetap bertanggung jawab memeriksa dan menguji hasil AI sebelum dipakai.
+- Build diverifikasi dengan `npm run build`. Pengujian manual di browser dan kesesuaian dengan desain UI (AFO-276) belum divalidasi karena dokumen desain belum tersedia.
